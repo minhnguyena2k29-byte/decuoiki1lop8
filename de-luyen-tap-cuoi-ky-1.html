@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Final Term Practice Test - Anh Nâng Cao 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --snow: #f2f7f5;
+    --ink: #1f2a25;
+    --ink-soft: #55645d;
+    --spruce: #2b5a3a;
+    --spruce-dark: #1d4029;
+    --grass: #5fa03a;
+    --dirt: #8a5a34;
+    --oak: #d9b98a;
+    --oak-dark: #a97c47;
+    --red: #b8323a;
+    --red-dark: #8f2229;
+    --gold: #e3b341;
+    --line: #cddbd3;
+    --card: #ffffff;
+    --ok: #2e7d4f;
+    --ok-bg: #e3f3e8;
+    --bad: #b8323a;
+    --bad-bg: #fbe9ea;
+    --pixel: 'Silkscreen', 'Courier New', monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--snow);
+    color: var(--ink);
+    font-family: 'Nunito', 'Segoe UI', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  ::selection { background: #f6e3a1; }
+
+  /* ---------- Header ---------- */
+  .top-bar {
+    position: relative;
+    background: linear-gradient(180deg, #24503a 0%, var(--spruce-dark) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 34px 20px 44px;
+    overflow: hidden;
+  }
+  .top-bar::before {              /* ô tuyết kiểu pixel */
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(#fff,#fff), linear-gradient(#fff,#fff), linear-gradient(#fff,#fff),
+      linear-gradient(#fff,#fff), linear-gradient(#fff,#fff), linear-gradient(#fff,#fff),
+      linear-gradient(#fff,#fff), linear-gradient(#fff,#fff);
+    background-size: 6px 6px, 4px 4px, 6px 6px, 4px 4px, 6px 6px, 4px 4px, 4px 4px, 6px 6px;
+    background-position: 6% 22%, 14% 66%, 24% 36%, 33% 78%, 68% 30%, 77% 70%, 88% 24%, 95% 58%;
+    background-repeat: no-repeat;
+    opacity: .55;
+    pointer-events: none;
+  }
+  .top-bar::after {               /* khối cỏ + đất */
+    content: "";
+    position: absolute; left: 0; right: 0; bottom: 0; height: 16px;
+    background:
+      repeating-linear-gradient(90deg, rgba(0,0,0,.14) 0 8px, transparent 8px 24px),
+      linear-gradient(var(--grass) 0 8px, var(--dirt) 8px 16px);
+  }
+  .eyebrow {
+    position: relative; margin: 0 0 8px;
+    font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: #f3dd9b; font-weight: 700;
+  }
+  .top-bar h1 {
+    position: relative; margin: 0 0 10px;
+    font-family: var(--pixel); font-weight: 700;
+    font-size: 30px; letter-spacing: 1px; line-height: 1.25;
+  }
+  .top-bar h1 .red { color: #ff8d92; }
+  .top-bar p.meta { position: relative; margin: 0; font-size: 14.5px; color: #d6e5dc; }
+
+  /* ---------- Sticky status bar ---------- */
+  .status-bar {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(255,255,255,.95);
+    backdrop-filter: blur(6px);
+    border-bottom: 3px solid var(--spruce);
+    padding: 9px 14px 8px;
+  }
+  .status-row {
+    max-width: 920px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap;
+  }
+  .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav-links a {
+    font-family: var(--pixel); font-size: 11px; font-weight: 700;
+    text-decoration: none; color: var(--spruce);
+    border: 2px solid var(--spruce); border-radius: 3px;
+    padding: 4px 9px; background: #fff;
+  }
+  .nav-links a:hover { background: var(--spruce); color: #fff; }
+  .chips { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .chip {
+    font-size: 13px; font-weight: 700; color: var(--spruce);
+    border: 2px solid var(--line); border-radius: 3px;
+    padding: 3px 11px; background: #fff; white-space: nowrap;
+  }
+  .chip.timer { font-family: var(--pixel); font-size: 14px; border-color: var(--gold); background: #fff8e0; }
+  .chip.timer.low { background: var(--red); border-color: var(--red-dark); color: #fff; animation: pulse 1.3s ease-in-out infinite; }
+  .chip.switches { color: var(--red-dark); font-weight: 600; }
+  @keyframes pulse { 50% { opacity: .7; } }
+  .progress-track {
+    max-width: 920px; margin: 8px auto 0; height: 10px;
+    background: #e3ece7; border: 2px solid var(--line); border-radius: 2px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; width: 0%;
+    background: repeating-linear-gradient(90deg, var(--grass) 0 10px, #74b84c 10px 20px);
+    transition: width .3s ease;
+  }
+  .progress-label { max-width: 920px; margin: 3px auto 0; font-size: 12px; color: var(--ink-soft); text-align: right; }
+
+  .container { max-width: 920px; margin: 0 auto; padding: 24px 16px 120px; }
+
+  /* ---------- Name box ---------- */
+  .name-box {
+    background: var(--card);
+    border: 2px solid var(--line); border-left: 8px solid var(--red);
+    border-radius: 4px;
+    padding: 16px 18px;
+    box-shadow: 0 4px 0 var(--line);
+    margin-bottom: 8px;
+  }
+  .name-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+  .name-box label { display: block; margin-bottom: 4px; font-weight: 800; font-size: 13px; color: var(--spruce); text-transform: uppercase; letter-spacing: .4px; }
+  .name-box input, .name-box textarea {
+    width: 100%; padding: 9px 11px; font-size: 16px; font-family: inherit;
+    border: 2px solid #b9cbc1; border-radius: 3px; background: #fff; resize: vertical;
+  }
+  .name-box input:focus, .name-box textarea:focus, .text-input:focus, .inline-blank:focus, select.inline-blank:focus { outline: 3px solid #f6e3a1; border-color: var(--gold); }
+  .name-box input.missing { border-color: var(--bad); outline: 3px solid #f4c4c4; }
+  .name-error { display: none; margin-top: 6px; color: var(--bad); font-size: 13px; font-weight: 700; }
+  .hint { margin: 10px 0 0; font-size: 13.5px; color: var(--ink-soft); }
+
+  /* ---------- Part & exercise headers ---------- */
+  .part-header {
+    margin: 42px 0 8px; padding-bottom: 8px;
+    border-bottom: 4px solid var(--spruce);
+    position: relative;
+  }
+  .part-header::after {
+    content: ""; position: absolute; left: 0; bottom: -4px; width: 72px; height: 4px; background: var(--red);
+  }
+  .part-header h2 {
+    margin: 0; font-family: var(--pixel); font-weight: 700; font-size: 18px;
+    color: var(--spruce); letter-spacing: .5px; scroll-margin-top: 130px;
+  }
+  .sub-header {
+    display: inline-block; margin: 22px 0 4px;
+    font-family: var(--pixel); font-weight: 700; font-size: 13px;
+    color: #fff; background: var(--red);
+    padding: 5px 12px; border-radius: 3px;
+    box-shadow: 0 3px 0 var(--red-dark);
+  }
+  .sub-instructions { margin: 8px 0 14px; font-size: 14px; font-style: italic; color: var(--ink-soft); }
+
+  /* ---------- Cards ---------- */
+  .card {
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 4px;
+    padding: 14px 16px;
+    margin-bottom: 11px;
+    box-shadow: 0 3px 0 var(--line);
+    transition: border-color .12s ease;
+  }
+  .card:hover { border-color: #a9c4b4; }
+  .q-text { margin-bottom: 8px; overflow-wrap: anywhere; }
+  .q-num {
+    display: inline-block; min-width: 30px; text-align: center;
+    font-family: var(--pixel); font-weight: 700; font-size: 12px;
+    color: #fff; background: var(--spruce);
+    padding: 3px 7px; margin-right: 8px; border-radius: 3px;
+    vertical-align: 1px; box-shadow: 0 2px 0 var(--spruce-dark);
+  }
+  .manual-tag {
+    font-size: 11px; font-weight: 800; color: var(--red-dark);
+    background: #fbe3e5; border-radius: 3px; padding: 1px 7px; margin-left: 6px;
+    vertical-align: 2px;
+  }
+  .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .options-grid.one-col { grid-template-columns: 1fr; }
+  .option-label {
+    display: flex; align-items: flex-start; gap: 9px;
+    padding: 8px 12px; font-size: 15.5px;
+    border: 2px solid var(--line); border-radius: 3px; background: #fff; cursor: pointer;
+    transition: background .1s ease, border-color .1s ease;
+  }
+  .option-label:hover { border-color: var(--gold); background: #fffbee; }
+  .option-label input { accent-color: var(--spruce); width: 16px; height: 16px; margin-top: 4px; flex: none; }
+  .option-label:has(input:checked) { background: #e7f3ea; border-color: var(--spruce); }
+  .option-label.correct { background: var(--ok-bg) !important; border-color: var(--ok) !important; }
+  .option-label.incorrect { background: var(--bad-bg) !important; border-color: var(--bad) !important; }
+
+  .text-input {
+    width: 100%; padding: 8px 11px; font-size: 15.5px; font-family: inherit;
+    border: 2px solid #b9cbc1; border-radius: 3px; background: #fff; resize: vertical;
+  }
+  .lead {
+    margin: 4px 0 6px; font-weight: 700; color: var(--spruce);
+    padding-left: 10px; border-left: 4px solid var(--gold);
+  }
+  .inline-blank {
+    font-family: inherit; font-size: 15.5px;
+    border: none; border-bottom: 3px solid var(--gold);
+    background: #f2f8f4; padding: 2px 8px; margin: 0 3px;
+    min-width: 130px; border-radius: 3px 3px 0 0; max-width: 100%;
+  }
+  select.inline-blank { min-width: 120px; border: 2px solid #b9cbc1; border-bottom: 3px solid var(--gold); }
+  .inline-blank.correct, .text-input.correct { background: var(--ok-bg); border-color: var(--ok); }
+  .inline-blank.incorrect, .text-input.incorrect { background: var(--bad-bg); border-color: var(--bad); }
+
+  .passage-box { line-height: 1.95; font-size: 16px; }
+  .passage-box p { margin: 0 0 10px; line-height: 1.8; }
+  .passage-box .p-title { text-align: center; font-weight: 800; color: var(--spruce); margin-bottom: 8px; font-family: var(--pixel); font-size: 14px; }
+
+  /* biển gỗ kiểu Minecraft cho notices */
+  .sign {
+    background: var(--oak); border: 4px solid var(--oak-dark); border-radius: 4px;
+    box-shadow: 0 4px 0 #7d5a30;
+    padding: 14px 20px; margin: 4px 0 10px; text-align: center;
+    color: #3a2a12; font-weight: 700;
+  }
+  .sign .sign-title { font-family: var(--pixel); font-size: 14px; letter-spacing: .5px; margin-bottom: 6px; display: block; }
+  .sign.left { text-align: left; font-weight: 600; line-height: 1.9; }
+  .sign.left ul { margin: 6px 0 0 0; padding-left: 0; list-style: none; }
+
+  .answer-reveal {
+    display: none; margin-top: 10px; font-size: 13.5px; font-weight: 700;
+    color: var(--spruce-dark); background: var(--ok-bg); border: 2px solid var(--ok);
+    border-radius: 3px; padding: 6px 10px;
+  }
+  .cloze-reveal {
+    font-size: 12.5px; font-weight: 800; color: var(--spruce-dark);
+    background: var(--ok-bg); border: 2px solid var(--ok); border-radius: 3px;
+    padding: 0 6px; margin: 0 3px;
+  }
+
+  /* ---------- Score ---------- */
+  .score-box {
+    display: none; margin-top: 30px;
+    background: var(--spruce-dark); color: #fff;
+    border: 4px solid var(--grass); border-radius: 4px;
+    padding: 18px 22px; box-shadow: 0 5px 0 #14301f;
+  }
+  .score-box p { margin: 5px 0; font-size: 15px; }
+  .score-box .big { font-family: var(--pixel); font-size: 20px; color: #f3dd9b; }
+
+  /* ---------- Footer ---------- */
+  .footer-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+    background: rgba(255,255,255,.97); backdrop-filter: blur(6px);
+    border-top: 3px solid var(--spruce);
+    padding: 10px 14px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+  }
+  .btn {
+    font-family: var(--pixel); font-weight: 700; font-size: 12px; letter-spacing: .3px;
+    border: 2px solid transparent; border-radius: 3px;
+    padding: 10px 18px; cursor: pointer;
+    transition: transform .06s ease;
+  }
+  .btn:active { transform: translateY(2px); }
+  .btn-submit { background: var(--red); color: #fff; box-shadow: 0 4px 0 var(--red-dark); }
+  .btn-submit:hover { background: #c63c44; }
+  .btn-submit:disabled { background: #b9c6bf; box-shadow: 0 4px 0 #94a29a; cursor: not-allowed; }
+  .btn-gold { background: var(--gold); color: #3a2a06; box-shadow: 0 4px 0 #b88c1f; }
+  .btn-ghost { background: #fff; color: var(--spruce); border-color: var(--spruce); box-shadow: 0 4px 0 #b9d0c2; }
+  .btn-ghost:hover { background: var(--spruce); color: #fff; }
+
+  #emailStatus {
+    position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%);
+    z-index: 41; display: none; max-width: 92vw; text-align: center;
+    font-size: 13.5px; font-weight: 700; background: #fff;
+    border: 2px solid var(--line); border-radius: 4px; padding: 8px 16px;
+    box-shadow: 0 4px 0 var(--line);
+  }
+
+  /* ---------- Modals ---------- */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 80;
+    background: rgba(14,28,20,.6); align-items: center; justify-content: center; padding: 18px;
+  }
+  .modal-box {
+    background: #fff; border: 4px solid var(--spruce); border-top-color: var(--red);
+    border-radius: 4px; max-width: 440px; width: 100%; padding: 22px;
+    box-shadow: 0 8px 0 rgba(0,0,0,.25);
+  }
+  .modal-box h3 { margin: 0 0 8px; font-family: var(--pixel); font-size: 16px; color: var(--spruce); }
+  .modal-box p { margin: 0 0 12px; font-size: 14.5px; color: var(--ink-soft); }
+  .modal-box input[type=password], .modal-box input[type=text] {
+    width: 100%; padding: 9px 11px; font-size: 15px; font-family: inherit;
+    border: 2px solid #b9cbc1; border-radius: 3px;
+  }
+  .modal-box input.missing { border-color: var(--bad); }
+  .modal-error { display: none; color: var(--bad); font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
+  .modal-list {
+    max-height: 150px; overflow-y: auto; background: #fdf6e0; border: 2px solid var(--gold);
+    border-radius: 3px; padding: 8px 12px; font-size: 14px; line-height: 1.8;
+  }
+
+  @media (max-width: 640px) {
+    .top-bar h1 { font-size: 21px; }
+    .name-grid { grid-template-columns: 1fr; }
+    .options-grid { grid-template-columns: 1fr; }
+    .container { padding: 18px 10px 130px; }
+    .btn { padding: 9px 12px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <p class="eyebrow">Anh Nâng Cao 2 | Đề luyện tập cuối học kỳ I</p>
+  <h1>FINAL TERM <span class="red">PRACTICE</span> TEST</h1>
+  <p class="meta">Tiếng Anh (Global Success 7 &amp; 8) | 59 câu trắc nghiệm | Thời gian chuẩn: 45 phút | Làm xong sớm thì nộp bài sớm</p>
+</div>
+
+<div class="status-bar">
+  <div class="status-row">
+    <div class="nav-links" id="navLinks"></div>
+    <div class="chips">
+      <span class="chip timer" id="timerChip">45:00</span>
+      <span class="chip switches" id="switchChip">Rời khỏi trang: 0 lần</span>
+    </div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">0 câu đã trả lời</div>
+</div>
+
+<div class="container">
+  <div class="name-box">
+    <label for="studentName">Họ và tên (bắt buộc)</label>
+    <input type="text" id="studentName" placeholder="Nhập họ tên đầy đủ" autocomplete="name">
+    <div class="name-error" id="nameError">Em nhập họ và tên trước khi nộp bài nha.</div>
+    <label for="wishlist" style="margin-top:14px;">What is your Christmas wishlist? <span style="text-transform:none;font-weight:600;color:var(--ink-soft);">(không tính điểm)</span></label>
+    <textarea id="wishlist" rows="2" placeholder="I wish for..." autocomplete="off" spellcheck="false"></textarea>
+    <p class="hint">Bài làm được tự động lưu trên trình duyệt, lỡ tắt tab cũng không mất đáp án đã nhập. Khi bấm <strong>Nộp bài</strong>, bài sẽ được tự động gửi đến email của giáo viên. Đồng hồ chạy 45 phút, hết giờ bài sẽ tự nộp.</p>
+  </div>
+
+  <div id="examArea"></div>
+  <div class="score-box" id="scoreBox"></div>
+</div>
+
+<div class="footer-bar">
+  <button class="btn btn-submit" id="submitBtn">Nộp bài &amp; gửi cho giáo viên</button>
+  <button class="btn btn-gold" id="retryBtn" style="display:none;">Gửi lại bài</button>
+  <button class="btn btn-gold" id="downloadBtn" style="display:none;">Tải bài làm về máy</button>
+  <button class="btn btn-ghost" id="unlockBtn">Đáp án (giáo viên)</button>
+  <button class="btn btn-ghost" id="resetBtn">Làm lại từ đầu</button>
+</div>
+<div id="emailStatus"></div>
+
+<!-- Modal: mật khẩu giáo viên -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <h3>Dành cho giáo viên</h3>
+    <p>Nhập mật khẩu để xem đáp án đúng.</p>
+    <div class="modal-error" id="modalError">Sai mật khẩu, thử lại nhé.</div>
+    <input type="password" id="passwordInput" placeholder="Mật khẩu">
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="cancelUnlock">Đóng</button>
+      <button class="btn btn-submit" id="confirmUnlock">Xác nhận</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: còn câu chưa làm -->
+<div class="modal-overlay" id="confirmOverlay">
+  <div class="modal-box">
+    <h3>Em còn câu chưa trả lời</h3>
+    <p id="confirmText"></p>
+    <div class="modal-list" id="unansweredList"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="backToExam">Làm tiếp</button>
+      <button class="btn btn-submit" id="confirmSubmitAnyway">Vẫn nộp bài</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: hết giờ mà chưa nhập tên -->
+<div class="modal-overlay" id="nameOverlay">
+  <div class="modal-box">
+    <h3>Đã hết giờ làm bài</h3>
+    <p>Em nhập họ và tên để nộp bài cho giáo viên nha.</p>
+    <div class="modal-error" id="lateNameError">Em chưa nhập họ và tên.</div>
+    <input type="text" id="lateName" placeholder="Nhập họ tên đầy đủ" autocomplete="name">
+    <div class="modal-actions">
+      <button class="btn btn-submit" id="lateNameSubmit">Nộp bài</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   CẤU HÌNH
+   ===================================================================== */
+const TOTAL_SECONDS    = 45 * 60;
+const WEB3FORMS_KEY    = "5b975045-2a48-4254-9c45-105514c204cb";   // access key gắn với Gmail nhận bài
+const TEACHER_PASSWORD = "anhnangcao1";
+const EXAM_LABEL       = "Anh Nâng Cao 2 - Đề luyện tập cuối học kỳ I";
+const STORAGE_KEY      = "exam_anhnangcao2_cuoiky1_v1";
+
+/* =====================================================================
+   DỮ LIỆU ĐỀ
+   mc(số câu, đề, [đáp án A-D], index đáp án đúng)
+   tx(số câu, đề có {{}} là chỗ điền, [đáp án chấp nhận])
+   cz(html có {{n}}, [{num, opts, ans}], class)
+   ===================================================================== */
+const mc   = (num, text, opts, ans) => ({ t: 'mc', num, text, opts, ans });
+const tx   = (num, text, ans)       => ({ t: 'tx', num, text, ans });
+const sub  = (title, instr)         => ({ t: 'sub', title, instr });
+const cz   = (html, blanks, cls)    => ({ t: 'cz', html, blanks, cls });
+const sign = (html, cls)            => ({ t: 'sign', html, cls });
+const pass = (html)                 => ({ t: 'pass', html });
+
+const PARTS = [
+ { id: 'I', label: 'PART I. PHONETICS', blocks: [
+  sub('Exercise 1', 'Mark the letter A, B, C, or D to indicate the word whose underlined part differs from the other three in pronunciation.'),
+  mc(1, '', ['lea<u>f</u>', 'o<u>f</u>', 'sa<u>f</u>e', 'hal<u>f</u>'], 1),
+  mc(2, '', ['cough<u>ed</u>', 'laugh<u>ed</u>', 'plough<u>ed</u>', 'wash<u>ed</u>'], 2),
+  mc(3, '', ['ten<u>si</u>on', 'deci<u>si</u>on', 'occa<u>si</u>on', 'lei<u>s</u>ure'], 0),
+  mc(4, '', ['a<u>n</u>gle', 'fi<u>n</u>ger', 'hu<u>n</u>gry', 'da<u>n</u>ger'], 3),
+  mc(5, '', ['<u>ch</u>orus', '<u>ch</u>ef', 'or<u>ch</u>estra', 'ar<u>ch</u>itect'], 1),
+  mc(6, '', ['s<u>ou</u>p', 'gr<u>ou</u>p', 'r<u>ou</u>tine', 's<u>ou</u>thern'], 3),
+  sub('Exercise 2', 'Mark the letter A, B, C, or D to indicate the word that differs from the other three in the position of primary stress.'),
+  mc(7,  '', ['omelette', 'pancake', 'dessert', 'tofu'], 2),
+  mc(8,  '', ['ceremony', 'majority', 'community', 'minority'], 0),
+  mc(9,  '', ['picturesque', 'museum', 'volunteer', 'lemonade'], 1),
+  mc(10, '', ['admire', 'compose', 'perform', 'worship'], 3),
+ ]},
+
+ { id: 'II', label: 'PART II. VOCABULARY AND GRAMMAR', blocks: [
+  sub('Exercise 3', 'Mark the letter A, B, C, or D to choose the correct answer to each of the following questions.'),
+  mc(11, 'Many teenagers nowadays are addicted to ________ short videos late at night, which harms their concentration at school.', ['watch', 'watching', 'watched', 'be watching'], 1),
+  mc(12, 'Unlike his older brother, who plays the violin professionally, Minh treats music merely ________ a relaxing pastime after school.', ['like', 'as', 'same', 'alike'], 1),
+  mc(13, 'After the new irrigation canal was built, rice harvesting in the valley ran ________ than it had in previous years.', ['very more smoothly', 'far more smoothly', 'much smoothlier', 'more smooth'], 1),
+  mc(14, 'If you want to pass the entrance exam to a gifted high school, you must practise ________ than you did last term.', ['more hardly', 'hardlier', 'harder', 'more hard'], 2),
+  mc(15, 'The pressure from schoolwork is getting heavier, ________ Lan still manages to spare thirty minutes every day for swimming.', ['however', 'although', 'yet', 'therefore'], 2),
+  mc(16, 'You should finish your group presentation slides tonight; ________, we will not have enough time to rehearse tomorrow morning.', ['therefore', 'moreover', 'however', 'otherwise'], 3),
+  mc(17, "This year's school art exhibition is not ________ it was last year because fewer students submitted paintings.", ['as impressive like', 'more impressive as', 'the same impressive as', 'so impressive as'], 3),
+  mc(18, 'Hurry up! We have very ________ time left before the water puppet show begins.', ['little', 'a little', 'few', 'a few'], 0),
+  mc(19, 'Excuse me, could you bring me ________ warm water and a ________ of lemon, please?', ['any / slice', 'any / loaf', 'some / slice', 'some / bunch'], 2),
+  mc(20, 'Our class is going to visit the Temple of Literature ________ the morning of November 20th.', ['in', 'at', 'on', 'Ø'], 2),
+  mc(21, "The tour bus will arrive ________ the Hung Kings' Temple ________ next Sunday.", ['at / Ø', 'in / on', 'at / on', 'to / Ø'], 0),
+  mc(22, '________ the largest population among the 54 ethnic groups in Viet Nam?', ['Which group does have', 'Which group has', 'What group have', 'Who do have'], 1),
+  mc(23, 'Playing ________ dan bau is ________ unique cultural tradition that has been preserved for centuries.', ['Ø / an', 'the / an', 'Ø / a', 'the / a'], 3),
+  mc(24, 'In recent years, many young families have chosen to ________ tradition by travelling abroad during Tet instead of staying at home.', ['break from', 'break down', 'break with', 'break off'], 2),
+  mc(25, "________ we protect traditional handicrafts right now, many skilled artisans ________ out of business.", ['If / will go', 'Unless / will go', "Unless / won't go", 'If / go'], 1),
+  mc(26, 'According to the official timetable, the express train to Lao Cai ________ Hanoi Station at 9:40 p.m. tonight.', ['leaves', 'will leave', 'left', 'is leaving'], 0),
+
+  sub('Exercise 4', 'Give the correct form of the words in brackets to complete the sentences.'),
+  tx(27, 'During the boat race, the villagers cheered {{}} along the riverbanks to encourage the rowers. <b>(ENTHUSIASM)</b>', ['enthusiastically']),
+  tx(28, 'Travellers to northern highland villages are always touched by the {{}} of local people, who gladly share their home-cooked meals with guests. <b>(GENEROUS)</b>', ['generosity']),
+  tx(29, 'In the Central Highlands, the Rong house is a {{}} building where villagers hold important meetings and festivals. <b>(COMMUNE)</b>', ['communal']),
+  tx(30, 'At Tet, children give wishes for good health and {{}} to their grandparents. <b>(LONG)</b>', ['longevity']),
+
+  sub('Exercise 5', 'Mark the letter A, B, C, or D to indicate the underlined part that needs correction in each of the following questions.'),
+  mc(31, 'My teacher <u>(A) gave</u> me <u>(B) a lot of</u> useful <u>(C) advices</u> before I <u>(D) entered</u> the speaking contest.', ['gave', 'a lot of', 'advices', 'entered'], 2),
+  mc(32, 'In Viet Nam, <u>(A) the custom of</u> <u>(B) worship ancestors</u> <u>(C) plays</u> an important role in <u>(D) family life</u>.', ['the custom of', 'worship ancestors', 'plays', 'family life'], 1),
+  mc(33, "Unless you <u>(A) don't revise</u> your lessons <u>(B) carefully</u>, you <u>(C) won't get</u> a high score <u>(D) in the final test</u>.", ["don't revise", 'carefully', "won't get", 'in the final test'], 0),
+  mc(34, 'Living in the countryside is <u>(A) much more peaceful</u> than <u>(B) living</u> in the city<u>(C), however,</u> it can be <u>(D) inconvenient</u> at times.', ['much more peaceful', 'living', ', however,', 'inconvenient'], 2),
+ ]},
+
+ { id: 'III', label: 'PART III. COMMUNICATION, SYNONYMS AND ANTONYMS', blocks: [
+  sub('Exercise 6', 'Mark the letter A, B, C, or D to indicate the most suitable response to each of the following exchanges.'),
+  mc(35, 'Mai: "Would you like to join our badminton club this Saturday afternoon?"<br>Nam: "________, but I have to visit my grandparents in the countryside."', ["I'd love to", "No, I wouldn't", 'Not at all', 'Never mind'], 0),
+  mc(36, 'Foreign guest: "Should I take off my shoes before entering a Vietnamese home?"<br>Host: "________. It\'s a common way to keep the house clean and show respect."', ["You're welcome", 'Definitely', "I don't mind", "That's a pity"], 1),
+  sub('Exercise 7', 'Mark the letter A, B, C, or D to indicate the word(s) CLOSEST in meaning to the underlined word(s).'),
+  mc(37, 'Ethnic minority communities in the northern highlands still <u>preserve</u> many ancient folk songs and dances.', ['perform', 'replace', 'maintain', 'admire'], 2),
+  mc(38, 'If you feel <u>stressed out</u> before exams, try taking a short walk outdoors or listening to calming music.', ['absent-minded', 'indifferent', 'disappointed', 'under pressure'], 3),
+  sub('Exercise 8', 'Mark the letter A, B, C, or D to indicate the word(s) OPPOSITE in meaning to the underlined word(s).'),
+  mc(39, 'Traditional Dong Ho paintings are created with <u>natural</u> colours made from shells, leaves, and burnt bamboo.', ['organic', 'artificial', 'colourful', 'traditional'], 1),
+  mc(40, 'The village is famous for its <u>vast</u> rice fields stretching all the way to the mountains.', ['tiny', 'enormous', 'wide', 'scenic'], 0),
+ ]},
+
+ { id: 'IV', label: 'PART IV. TEXT ORGANIZATION, NOTICES AND READING', blocks: [
+  sub('Exercise 9', 'Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions from 41 to 42.'),
+  mc(41, 'Put the sentences (a-c) in the correct order, then fill in the blank to make a logical text.<br><br><i>Last month, our class joined a two-day field trip to a highland village in Hoa Binh, and it completely changed how I view rural life. ________.</i><br><br><b>a.</b> In the evening, we gathered around a warm fire in a stilt house to watch bamboo dancing and taste five-colour sticky rice.<br><b>b.</b> First, we walked across green terraced fields and helped local farmers harvest vegetables more quickly than I had expected.<br><b>c.</b> Although there was no Wi-Fi and life felt much slower than in Hanoi, everyone seemed calmer and closer to one another.',
+      ['a - b - c', 'b - c - a', 'b - a - c', 'c - b - a'], 2),
+  mc(42, 'Choose the sentence that can end the text (in Question 41) most appropriately.',
+      ['That short trip taught me to value simple traditions and real human connection far more than my phone screen.',
+       'Next, we learned how to weave traditional scarves from colourful silk threads.',
+       'However, we arrived at the village at seven o\'clock in the morning by coach.',
+       'In the first place, Hoa Binh is located not very far from the centre of Hanoi.'], 0),
+
+  sub('Exercise 10', 'Read the following notices and mark the letter A, B, C, or D to indicate the correct answer.'),
+  sign('<span class="sign-title">ART GALLERY NOTICE</span>Flash photography is strictly prohibited inside all exhibition rooms. Visitors must also switch mobile phones to silent mode before entering.'),
+  mc(43, 'What does the notice mean?',
+      ['Visitors are not allowed to take any photos inside the gallery.',
+       'Visitors must turn off their mobile phones completely before entering.',
+       'Visitors may take photos without flash and must keep their phones silent.',
+       'Visitors can use flash photography only in selected exhibition rooms.'], 2),
+  sign('<span class="sign-title">GREEN SCHOOL CANTEEN</span>Filtered drinking water is free at the refill station. Please bring a reusable bottle, as single-use plastic cups are no longer available.'),
+  mc(44, 'What does the notice tell students?',
+      ['Students have to pay a small fee to refill their water bottles.',
+       'Single-use plastic cups are sold at the canteen counter.',
+       'Students should bring their own bottles because plastic cups are not provided.',
+       'Drinking water is no longer available at the school canteen.'], 2),
+
+  sub('Exercise 11', 'Read the following announcement and mark the letter A, B, C, or D to indicate the correct option that best fits each of the numbered blanks from 45 to 48.'),
+  cz('<span class="sign-title">AUTUMN CULTURAL HERITAGE FESTIVAL</span>Come and experience the richness of Vietnamese traditions at our annual school festival! The opening parade begins {{45}} noon this Saturday, November 14th, in the main courtyard.<ul><li>Attend {{46}} hour-long workshop on water puppetry and live folk music performances.</li><li>Learn how to craft folk toys and {{47}} bamboo pole dances with our guest artisans.</li><li>Sign up at the Youth Union office before Wednesday {{48}} you can receive a free voucher for local snacks.</li></ul>', [
+    { num: 45, opts: ['in', 'on', 'at', 'by'], ans: 2 },
+    { num: 46, opts: ['a', 'an', 'the', 'Ø'], ans: 1 },
+    { num: 47, opts: ['join in', 'put off', 'give up', 'turn down'], ans: 0 },
+    { num: 48, opts: ['although', 'because', 'despite', 'so that'], ans: 3 },
+  ], 'sign left'),
+
+  sub('Exercise 12', 'Read the following passage and mark the letter A, B, C, or D to indicate the correct word or phrase that best fits each of the numbered blanks from 49 to 53.'),
+  cz('<p>Many urban teenagers today are crazy {{49}} online gaming and social media, often spending {{50}} time indoors in front of bright screens. After long hours at school and extra classes, scrolling through short clips seems like the quickest way to relax. According to health experts, however, students who take regular breaks outdoors concentrate {{51}} than those who stare at screens all evening.</p><p>Traditional habits such as sharing home-cooked meals or taking up hands-on hobbies like gardening and drawing also help reduce daily stress; {{52}}, many parents are now trying to set aside screen-free time for their children. If families {{53}} even thirty minutes each evening to cook and talk without phones, teenagers will feel much happier and more connected.</p>', [
+    { num: 49, opts: ['on', 'at', 'about', 'of'], ans: 2 },
+    { num: 50, opts: ['a large number of', 'a great deal of', 'several', 'plenty'], ans: 1 },
+    { num: 51, opts: ['effective', 'more effective', 'effectively', 'more effectively'], ans: 3 },
+    { num: 52, opts: ['however', 'therefore', 'otherwise', 'although'], ans: 1 },
+    { num: 53, opts: ['will spare', 'spare', 'spared', 'sparing'], ans: 1 },
+  ], ''),
+
+  sub('Exercise 13', 'Read the following passage and mark the letter A, B, C, or D to indicate the correct answer to each of the questions from 54 to 59.'),
+  pass('<p>For generations, stilt houses have been a familiar sight across the mountainous regions of northern Viet Nam, especially among the Tay, Thai, and Muong ethnic groups. Built on tall wooden or bamboo posts, these traditional homes are designed to adapt smartly to the local environment. Raising the living floor about two metres above the ground protects residents from heavy seasonal floods, dampness, and wild animals. Beneath the floor, families often store farming tools, firewood, and sometimes keep poultry or livestock.</p><p>Most stilt houses are carefully positioned against a hillside so that their front windows <u>overlook</u> terraced rice fields or winding streams. Inside, the house is usually an open space without solid walls separating rooms, which encourages warmth and unity among family members. At the heart of the house lies the kitchen hearth, where meals are cooked and stories are passed down from elders to children. Visitors are always invited to sit near the fire and enjoy local hospitality, as <u>they</u> are regarded as honoured guests.</p><p>In recent decades, modern lifestyles have gradually changed rural architecture. Some families have replaced palm-leaf roofs with metal sheets or used concrete pillars for greater durability. Yet many highland villages still preserve their wooden stilt houses and turn them into community homestays. This model allows travellers to experience ethnic customs firsthand while giving local people a steady income to keep their heritage alive.</p>'),
+  mc(54, 'What is the best title for the passage?',
+      ['The Decline of Rural Farming in Northern Viet Nam', 'Stilt Houses: Practical Design and Living Heritage', 'How to Build a Modern Concrete House in the Highlands', 'Traditional Cooking Customs of the Muong People'], 1),
+  mc(55, 'According to paragraph 1, why is the living floor of a stilt house built above the ground?',
+      ['To make the house look taller than neighbouring homes', 'To leave space for guests to park their vehicles underneath', 'To protect the family from floods, dampness, and wild animals', 'To allow more sunlight to reach the terraced fields below'], 2),
+  mc(56, 'The word <b>overlook</b> in paragraph 2 is CLOSEST in meaning to ________.', ['ignore', 'have a view of', 'destroy', 'look after'], 1),
+  mc(57, 'The word <b>they</b> in paragraph 2 refers to ________.', ['elders', 'children', 'visitors', 'stories'], 2),
+  mc(58, 'Which of the following is NOT true according to the passage?',
+      ['The space under a stilt house can be used to store farming tools.', 'The interior of a stilt house typically has many solid walls dividing separate rooms.', 'The kitchen hearth is considered the central gathering place of the home.', 'Some highland families now use metal roofs or concrete pillars in their houses.'], 1),
+  mc(59, 'What can be inferred from paragraph 3 about community homestays?',
+      ['They have forced all ethnic families to abandon their traditional wooden houses.', 'They help balance cultural preservation with economic benefits for local residents.', 'Tourists generally prefer concrete hotels over wooden stilt houses.', 'Local villagers no longer practise traditional customs when hosting travellers.'], 1),
+ ]},
+
+];
+
+/* =====================================================================
+   TIỆN ÍCH
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const examArea = $('examArea');
+const registry = [];            // {num, partId, kind: 'mc'|'text'|'clozeMc', auto, ...}
+
+function el(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = html;
+  return e;
+}
+function stripTags(s) { return (s || '').replace(/<[^>]+>/g, ''); }
+function normalize(s) {
+  return (s || '').toLowerCase().trim().replace(/[.,!?;:'"]/g, '').replace(/\s+/g, ' ');
+}
+function letter(i) { return String.fromCharCode(65 + i); }
+
+/* =====================================================================
+   DỰNG ĐỀ
+   ===================================================================== */
+function renderCloze(html, blanks) {
+  let out = html;
+  blanks.forEach(b => {
+    let opts = '<option value="">(' + b.num + ')</option>';
+    b.opts.forEach((o, i) => { opts += '<option value="' + i + '">' + letter(i) + '. ' + o + '</option>'; });
+    const sel = '<select class="inline-blank" id="a' + b.num + '">' + opts + '</select>';
+    out = out.split('{{' + b.num + '}}').join(sel);
+  });
+  return out;
+}
+
+function renderExam() {
+  const nav = $('navLinks');
+  PARTS.forEach(part => {
+    const a = el('a', '', 'Part ' + part.id);
+    a.href = '#part-' + part.id;
+    nav.appendChild(a);
+
+    examArea.appendChild(el('div', 'part-header', '<h2 id="part-' + part.id + '">' + part.label + '</h2>'));
+
+    part.blocks.forEach(b => {
+      if (b.t === 'sub') {
+        examArea.appendChild(el('div', 'sub-header', b.title));
+        if (b.instr) examArea.appendChild(el('div', 'sub-instructions', b.instr));
+      }
+      else if (b.t === 'sign') {
+        examArea.appendChild(el('div', 'sign ' + (b.cls || ''), b.html));
+      }
+      else if (b.t === 'pass') {
+        examArea.appendChild(el('div', 'card passage-box', b.html));
+      }
+      else if (b.t === 'cz') {
+        const card = el('div', (b.cls ? 'sign ' + b.cls : 'card passage-box'));
+        if (b.cls) card.style.lineHeight = '2.1';
+        card.innerHTML = renderCloze(b.html, b.blanks);
+        examArea.appendChild(card);
+        b.blanks.forEach(bl => registry.push({ num: bl.num, partId: part.id, kind: 'clozeMc', auto: true, ans: bl.ans, opts: bl.opts }));
+      }
+      else if (b.t === 'mc') {
+        const card = el('div', 'card'); card.id = 'q' + b.num;
+        const long = b.opts.some(o => stripTags(o).length > 42);
+        let h = '<div class="q-text"><span class="q-num">' + b.num + '</span>' + b.text + '</div>';
+        h += '<div class="options-grid' + (long ? ' one-col' : '') + '">';
+        b.opts.forEach((o, i) => {
+          h += '<label class="option-label"><input type="radio" name="mc' + b.num + '" value="' + i + '"><span><b>' + letter(i) + '.</b> ' + o + '</span></label>';
+        });
+        h += '</div><div class="answer-reveal"></div>';
+        card.innerHTML = h;
+        examArea.appendChild(card);
+        registry.push({ num: b.num, partId: part.id, kind: 'mc', auto: true, ans: b.ans, opts: b.opts });
+      }
+      else if (b.t === 'tx') {
+        const card = el('div', 'card'); card.id = 'q' + b.num;
+        const input = '<input type="text" class="inline-blank" id="a' + b.num + '" placeholder="..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">';
+        card.innerHTML = '<div class="q-text"><span class="q-num">' + b.num + '</span>' + b.text.replace('{{}}', input) + '</div><div class="answer-reveal"></div>';
+        examArea.appendChild(card);
+        registry.push({ num: b.num, partId: part.id, kind: 'text', auto: true, answers: b.ans });
+      }
+    });
+  });
+}
+
+/* =====================================================================
+   ĐỌC ĐÁP ÁN / CHẤM
+   ===================================================================== */
+function getValue(it) {
+  if (it.kind === 'mc') {
+    const c = document.querySelector('input[name="mc' + it.num + '"]:checked');
+    return c ? parseInt(c.value, 10) : null;
+  }
+  const e = $('a' + it.num);
+  if (!e) return it.kind === 'clozeMc' ? null : '';
+  if (it.kind === 'clozeMc') return e.value === '' ? null : parseInt(e.value, 10);
+  return e.value;
+}
+function isAnswered(it) {
+  const v = getValue(it);
+  if (it.kind === 'mc' || it.kind === 'clozeMc') return v !== null;
+  return v.trim() !== '';
+}
+function isCorrect(it) {
+  const v = getValue(it);
+  if (it.kind === 'mc' || it.kind === 'clozeMc') return v !== null && v === it.ans;
+  if (it.kind === 'text') return it.answers.some(a => normalize(a) === normalize(v));
+  return false;
+}
+function markItem(it, ok) {
+  if (it.kind === 'mc') {
+    const card = $('q' + it.num);
+    card.querySelectorAll('.option-label').forEach(l => l.classList.remove('correct', 'incorrect'));
+    const c = card.querySelector('input:checked');
+    if (c) c.closest('.option-label').classList.add(ok ? 'correct' : 'incorrect');
+  } else {
+    const e = $('a' + it.num);
+    if (!e) return;
+    e.classList.remove('correct', 'incorrect');
+    if (e.value !== '') e.classList.add(ok ? 'correct' : 'incorrect');
+  }
+}
+function gradeAll() {
+  let score = 0, total = 0;
+  registry.forEach(it => {
+    if (!it.auto) return;
+    total++;
+    const ok = isCorrect(it);
+    if (ok) score++;
+    markItem(it, ok);
+  });
+  return { score, total };
+}
+function correctText(it) {
+  if (it.kind === 'mc' || it.kind === 'clozeMc') return letter(it.ans) + '. ' + stripTags(it.opts[it.ans]);
+  if (it.kind === 'text') return it.answers.join(' / ');
+  return '';
+}
+
+function updateProgress() {
+  let n = 0;
+  registry.forEach(it => { if (isAnswered(it)) n++; });
+  const pct = registry.length ? Math.round(n / registry.length * 100) : 0;
+  $('progressFill').style.width = pct + '%';
+  $('progressLabel').textContent = n + ' / ' + registry.length + ' câu đã trả lời (' + pct + '%)';
+}
+
+/* =====================================================================
+   LƯU TỰ ĐỘNG
+   ===================================================================== */
+let secondsLeft = TOTAL_SECONDS;
+let examLocked = false, emailSent = false, timeUp = false, resetting = false;
+let spentSeconds = 0, tabSwitchCount = 0, lastResultText = '';
+
+function saveState() {
+  if (resetting) return;
+  try {
+    const answers = {};
+    registry.forEach(it => { answers[it.num] = getValue(it); });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      name: $('studentName').value, wish: $('wishlist').value,
+      answers, secondsLeft, tabSwitchCount, examLocked, emailSent, spentSeconds, timeUp,
+    }));
+  } catch (e) { /* localStorage không dùng được: bỏ qua */ }
+}
+function restoreState() {
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (e) {}
+  if (!s) return;
+  $('studentName').value = s.name || '';
+  $('wishlist').value = s.wish || '';
+  registry.forEach(it => {
+    const v = s.answers ? s.answers[it.num] : null;
+    if (v === null || v === undefined || v === '') return;
+    if (it.kind === 'mc') {
+      const r = document.querySelector('input[name="mc' + it.num + '"][value="' + v + '"]');
+      if (r) r.checked = true;
+    } else {
+      const e = $('a' + it.num);
+      if (e) e.value = v;
+    }
+  });
+  if (typeof s.tabSwitchCount === 'number') {
+    tabSwitchCount = s.tabSwitchCount;
+    $('switchChip').textContent = 'Rời khỏi trang: ' + tabSwitchCount + ' lần';
+  }
+  if (typeof s.secondsLeft === 'number') secondsLeft = Math.max(0, Math.min(TOTAL_SECONDS, s.secondsLeft));
+  spentSeconds = s.spentSeconds || 0;
+  timeUp = !!s.timeUp;
+  emailSent = !!s.emailSent;
+  updateTimer();
+  if (s.examLocked) doSubmit(true);
+}
+examArea.addEventListener('input',  () => { updateProgress(); saveState(); });
+examArea.addEventListener('change', () => { updateProgress(); saveState(); });
+['studentName', 'wishlist'].forEach(id => $(id).addEventListener('input', saveState));
+window.addEventListener('beforeunload', saveState);
+
+/* =====================================================================
+   ĐỒNG HỒ & RỜI TRANG
+   ===================================================================== */
+let timerInterval = null, lastTick = 0;
+function fmt(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+function updateTimer() {
+  const c = $('timerChip');
+  c.textContent = fmt(Math.max(0, secondsLeft));
+  c.classList.toggle('low', secondsLeft <= 300);
+}
+function tick() {
+  const el_ = Math.floor((Date.now() - lastTick) / 1000);
+  if (el_ < 1) return;
+  lastTick += el_ * 1000;
+  secondsLeft = Math.max(0, secondsLeft - el_);
+  updateTimer();
+  saveState();
+  if (secondsLeft <= 0) handleTimeUp();
+}
+function startTimer() { lastTick = Date.now(); timerInterval = setInterval(tick, 250); }
+function stopTimer() { if (timerInterval) clearInterval(timerInterval); timerInterval = null; }
+
+let lastSwitchAt = 0;
+function registerSwitch() {
+  if (examLocked || timeUp) return;
+  if (Date.now() - lastSwitchAt < 1000) return;
+  lastSwitchAt = Date.now();
+  tabSwitchCount++;
+  $('switchChip').textContent = 'Rời khỏi trang: ' + tabSwitchCount + ' lần';
+  saveState();
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) registerSwitch(); });
+window.addEventListener('blur', registerSwitch);
+
+function handleTimeUp() {
+  stopTimer();
+  if (examLocked) return;
+  timeUp = true;
+  $('confirmOverlay').style.display = 'none';
+  lockAll();
+  if (hasName()) {
+    doSubmit();
+  } else {
+    $('submitBtn').disabled = true;
+    $('nameOverlay').style.display = 'flex';
+    $('lateName').focus();
+  }
+}
+function submitLateName() {
+  $('studentName').value = $('lateName').value;
+  if (!hasName()) {
+    $('lateName').classList.add('missing');
+    $('lateNameError').style.display = 'block';
+    return;
+  }
+  $('nameOverlay').style.display = 'none';
+  doSubmit();
+}
+$('lateNameSubmit').addEventListener('click', submitLateName);
+$('lateName').addEventListener('keydown', e => { if (e.key === 'Enter') submitLateName(); });
+
+/* =====================================================================
+   HỌ TÊN BẮT BUỘC
+   ===================================================================== */
+function getName() { return $('studentName').value.trim().replace(/\s+/g, ' '); }
+function hasName() { return /\p{L}/u.test(getName()); }
+function askForName() {
+  const i = $('studentName');
+  i.classList.add('missing');
+  $('nameError').style.display = 'block';
+  i.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  i.focus({ preventScroll: true });
+}
+$('studentName').addEventListener('input', () => {
+  if (!hasName()) return;
+  $('studentName').classList.remove('missing');
+  $('nameError').style.display = 'none';
+});
+
+/* =====================================================================
+   NỘP BÀI
+   ===================================================================== */
+function lockAll() {
+  examArea.querySelectorAll('input, select, textarea').forEach(i => i.disabled = true);
+}
+function fmtSpent(s) { return Math.floor(s / 60) + ' phút ' + (s % 60) + ' giây'; }
+
+function doSubmit(skipSend) {
+  if (!skipSend && !hasName()) { askForName(); return; }
+  if (!skipSend) spentSeconds = Math.min(TOTAL_SECONDS, TOTAL_SECONDS - secondsLeft);
+  examLocked = true;
+  stopTimer();
+  $('studentName').disabled = true;
+  $('wishlist').disabled = true;
+  lockAll();
+  const { score, total } = gradeAll();
+
+  const box = $('scoreBox');
+  box.style.display = 'block';
+  box.innerHTML =
+    '<p class="big">Điểm tự chấm: ' + score + ' / ' + total + '</p>' +
+    '<p>Toàn bộ bài được máy chấm tự động. Câu hỏi Christmas wishlist không tính điểm.</p>' +
+    '<p>Thời gian làm bài: ' + fmtSpent(spentSeconds) + ' | Số lần rời khỏi trang: ' + tabSwitchCount + '</p>';
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+  $('submitBtn').disabled = true;
+  saveState();
+
+  if (skipSend) {
+    if (!emailSent) showStatus('Bài đã nộp nhưng chưa gửi được cho giáo viên. Bấm "Gửi lại bài".', '#a8402d', true);
+    else showStatus('Bài làm đã được nộp và gửi đến giáo viên.', '#2e7d4f', false);
+  } else {
+    sendResult();
+  }
+}
+
+$('submitBtn').addEventListener('click', () => {
+  if (examLocked) return;
+  if (!hasName()) { askForName(); return; }
+  const left = registry.filter(i => !isAnswered(i));
+  if (left.length) {
+    $('confirmText').textContent = 'Còn ' + left.length + ' câu chưa trả lời:';
+    $('unansweredList').innerHTML = left.map(i => 'Câu ' + i.num).join(' &nbsp;·&nbsp; ');
+    $('confirmOverlay').style.display = 'flex';
+  } else {
+    doSubmit();
+  }
+});
+$('backToExam').addEventListener('click', () => { $('confirmOverlay').style.display = 'none'; });
+$('confirmSubmitAnyway').addEventListener('click', () => { $('confirmOverlay').style.display = 'none'; doSubmit(); });
+
+/* =====================================================================
+   GỬI MAIL (Web3Forms)
+   ===================================================================== */
+function showStatus(msg, color, retry) {
+  const s = $('emailStatus');
+  s.style.display = 'block'; s.style.color = color; s.textContent = msg;
+  $('retryBtn').style.display = retry ? 'inline-block' : 'none';
+  $('downloadBtn').style.display = retry ? 'inline-block' : 'none';
+  $('retryBtn').disabled = false;
+}
+
+function buildResultText(score, total) {
+  const L = [];
+  L.push('Học sinh: ' + (getName() || 'Học sinh chưa ghi tên'));
+  L.push('Đề: ' + EXAM_LABEL);
+  L.push('Điểm tự động chấm: ' + score + ' / ' + total + '');
+  L.push('Thời gian làm bài: ' + fmtSpent(spentSeconds) + (timeUp ? ' (hết giờ, tự động nộp)' : ''));
+  L.push('Số lần rời khỏi trang: ' + tabSwitchCount);
+  L.push('Christmas wishlist (không tính điểm): ' + ($('wishlist').value.trim() || '(để trống)'));
+  L.push('');
+  PARTS.forEach(part => {
+    L.push('=== PART ' + part.id + ' ===');
+    registry.filter(i => i.partId === part.id).forEach(it => {
+      const v = getValue(it);
+      let shown;
+      if (it.kind === 'mc' || it.kind === 'clozeMc') shown = v !== null ? letter(v) + '. ' + stripTags(it.opts[v]) : '(không trả lời)';
+      else shown = v.trim() !== '' ? v.trim() : '(không trả lời)';
+      const tag = isCorrect(it) ? ' [đúng]' : ' [sai - đáp án đúng: ' + correctText(it) + ']';
+      L.push('Câu ' + it.num + ': ' + shown + tag);
+    });
+    L.push('');
+  });
+  return L.join('\n');
+}
+
+function sendResult() {
+  const name = getName() || 'Học sinh chưa ghi tên';
+  const { score, total } = gradeAll();
+  lastResultText = buildResultText(score, total);
+  $('retryBtn').style.display = 'none';
+  $('downloadBtn').style.display = 'none';
+  showStatus('Đang gửi bài cho giáo viên...', '#55645d', false);
+
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      access_key: WEB3FORMS_KEY,
+      subject: 'Kết quả đề luyện tập cuối kỳ I - ' + name,
+      from_name: name,
+      name: name,
+      score: score + ' / ' + total,
+      christmas_wishlist: $('wishlist').value.trim() || '(để trống)',
+      time_spent: fmtSpent(spentSeconds),
+      tab_switches: String(tabSwitchCount),
+      answers: lastResultText,
+    }),
+  })
+  .then(r => r.json().then(d => ({ ok: r.ok, d })))
+  .then(r => {
+    if (!r.ok || !r.d || r.d.success !== true) throw new Error('send failed');
+    emailSent = true;
+    saveState();
+    showStatus('Bài làm đã được nộp và gửi đến giáo viên.', '#2e7d4f', false);
+  })
+  .catch(() => {
+    showStatus('Bài đã nộp nhưng gửi mail thất bại. Kiểm tra mạng rồi bấm "Gửi lại bài", hoặc tải bài về máy và gửi cho giáo viên.', '#a8402d', true);
+  });
+}
+$('retryBtn').addEventListener('click', sendResult);
+$('downloadBtn').addEventListener('click', () => {
+  if (!lastResultText) { const g = gradeAll(); lastResultText = buildResultText(g.score, g.total); }
+  const nm = (getName() || 'hoc-sinh').replace(/[^\p{L}\p{N}\-]+/gu, '_');
+  const blob = new Blob([lastResultText], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'bai-lam-cuoi-ky-1-' + nm + '.txt';
+  document.body.appendChild(a); a.click(); a.remove();
+});
+
+/* =====================================================================
+   ĐÁP ÁN GIÁO VIÊN + LÀM LẠI
+   ===================================================================== */
+$('unlockBtn').addEventListener('click', () => {
+  $('modalError').style.display = 'none';
+  $('passwordInput').value = '';
+  $('modalOverlay').style.display = 'flex';
+  $('passwordInput').focus();
+});
+$('cancelUnlock').addEventListener('click', () => { $('modalOverlay').style.display = 'none'; });
+$('modalOverlay').addEventListener('click', e => { if (e.target.id === 'modalOverlay') $('modalOverlay').style.display = 'none'; });
+$('passwordInput').addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); });
+$('confirmUnlock').addEventListener('click', tryUnlock);
+
+function tryUnlock() {
+  if ($('passwordInput').value !== TEACHER_PASSWORD) { $('modalError').style.display = 'block'; return; }
+  $('modalOverlay').style.display = 'none';
+  registry.forEach(it => {
+    if (it.kind === 'clozeMc') {
+      const sel = $('a' + it.num);
+      if (sel && !$('rev' + it.num)) {
+        const s = el('span', 'cloze-reveal', '✓ ' + letter(it.ans));
+        s.id = 'rev' + it.num;
+        sel.insertAdjacentElement('afterend', s);
+      }
+      return;
+    }
+    const card = $('q' + it.num);
+    const rv = card && card.querySelector('.answer-reveal');
+    if (!rv) return;
+    rv.style.display = 'block';
+    rv.textContent = 'Đáp án: ' + correctText(it);
+  });
+}
+
+$('resetBtn').addEventListener('click', () => {
+  if (!confirm('Xoá toàn bộ bài làm hiện tại và làm lại từ đầu?')) return;
+  resetting = true;
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  location.reload();
+});
+
+/* =====================================================================
+   KHỞI ĐỘNG
+   ===================================================================== */
+renderExam();
+restoreState();
+updateProgress();
+updateTimer();
+if (!examLocked) {
+  if (secondsLeft <= 0) handleTimeUp();
+  else startTimer();
+}
+</script>
+</body>
+</html>
